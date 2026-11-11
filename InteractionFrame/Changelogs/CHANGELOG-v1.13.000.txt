@@ -1,0 +1,8 @@
+InteractionFrame v1.13.000
+
+- Changed the default NEW-option policy for newly saved NPCs/new profiles to Follow
+  NPC.
+- Added an Effective Behavior card with resolved Accept, Turn In, Gossip/services,
+  NEW-option behavior, and a headline describing the first configured automatic
+  priority choice or the reason automation is currently gated.
+- Added a private contextual Why? explanation for the selected NPC.

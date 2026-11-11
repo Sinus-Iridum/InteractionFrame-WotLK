@@ -1,0 +1,19 @@
+## X-GitHub-Repository: https://github.com/Sinus-Iridum/InteractionFrame-WotLK
+## X-GitHub: https://github.com/Sinus-Iridum
+## X-InteractionFrameBuild: WotLK 3.3.5a v1.14.001
+## Interface: 30300
+## Title: InteractionFrame
+## Notes: Configurable NPC interaction tools for World of Warcraft: Wrath of the Lich King 3.3.5a.
+## Author: Sinus_Iridum
+## Version: 1.14.001
+## SavedVariables: InteractionFrameDB
+## X-Client: WotLK 3.3.5a
+## X-Maintainer: Sinus_Iridum
+## X-Project-Status: Performance architecture and lazy runtime
+
+Core.lua
+Profiles.lua
+Interaction.lua
+Automation.lua
+GossipEnhancements.lua
+Options.lua

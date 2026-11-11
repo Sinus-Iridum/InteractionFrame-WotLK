@@ -1,0 +1,5 @@
+InteractionFrame v1.09.000
+
+- Replaced the Profiles & Transfer placeholder with a working profile manager.
+- Added named profiles with New, Duplicate, Rename, Switch, Reset, and Delete actions.
+- Added plain-text profile export with deterministic data-only records.

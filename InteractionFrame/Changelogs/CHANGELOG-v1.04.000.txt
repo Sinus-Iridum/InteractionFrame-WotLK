@@ -1,0 +1,5 @@
+InteractionFrame v1.04.000
+
+- Added NPC Rules 2.0 saved NPC database with current/recent NPC promotion.
+- Added optional auto-save for newly encountered NPCs; Off by default.
+- Added per-NPC master enable/disable without deleting saved data.

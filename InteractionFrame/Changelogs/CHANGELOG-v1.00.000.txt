@@ -1,0 +1,5 @@
+InteractionFrame v1.00.000
+
+- Added saved settings and internal master enable/disable.
+- Added standalone Blizzard-native configuration GUI.
+- Added slash commands, debug toggle, status reporting, and reset confirmation.

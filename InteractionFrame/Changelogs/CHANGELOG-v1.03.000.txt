@@ -1,0 +1,7 @@
+InteractionFrame v1.03.000
+
+- Added an optional automation engine; disabled by default.
+- Added independent global Auto Accept, Auto Turn In, and single-option gossip
+  automation settings.
+- Added safe fast quest flow for available/completed quests using original 3.3.5a
+  APIs.

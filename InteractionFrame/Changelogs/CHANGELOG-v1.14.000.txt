@@ -1,0 +1,4 @@
+InteractionFrame v1.14.000
+
+- Builds configuration pages only when opened and replaces the permanent interaction
+  scan with checks while an interaction is active.

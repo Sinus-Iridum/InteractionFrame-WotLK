@@ -1,0 +1,7 @@
+InteractionFrame v1.11.000
+
+- Added Automation Modifier modes: No Modifier, Hold to Suppress, and Hold to
+  Activate, with Shift/Ctrl/Alt selection.
+- Added a global ordered interaction priority for completed quests, available quests,
+  and recognized safe NPC services.
+- Added user-managed Never Automate NPC safety exclusions.

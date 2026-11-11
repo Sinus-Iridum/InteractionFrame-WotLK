@@ -1,0 +1,6 @@
+InteractionFrame v1.05.000
+
+- Replaced user-facing Inherit/On/Off jargon with plain-language controls: Use Global
+  / Automate / Don't Automate.
+- Added side-by-side Saved NPCs and Recently Seen lists with shared search.
+- Added clearer selected-NPC status and current-NPC quick selection.

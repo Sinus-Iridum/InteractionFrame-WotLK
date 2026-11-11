@@ -1,0 +1,6 @@
+InteractionFrame v1.09.001
+
+- Fixed Profiles & Transfer triggering UIPanelTemplates.lua:276 on WoW 3.3.5a.
+- Named both UIPanelScrollFrameTemplate instances used by the profile list and
+  transfer box.
+- No profile data format, automation, NPC Rules, or UI workflow changes.

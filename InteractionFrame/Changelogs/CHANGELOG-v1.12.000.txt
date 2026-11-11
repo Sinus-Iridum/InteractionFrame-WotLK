@@ -1,0 +1,7 @@
+InteractionFrame v1.12.000
+
+- Removed the old 15-character hard truncation from NPC priority entries; text now
+  uses whatever width is available.
+- Added an InteractionFrame-owned private tooltip for NPC priority entries.
+- Made the main InteractionFrame configuration window resizable with a Blizzard-style
+  bottom-right resize grip.

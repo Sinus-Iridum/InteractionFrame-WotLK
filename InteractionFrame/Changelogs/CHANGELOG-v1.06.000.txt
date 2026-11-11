@@ -1,0 +1,8 @@
+InteractionFrame v1.06.000
+
+- Added a dedicated NPC browser with Current NPC, Saved/Recent modes, search, and a
+  single compact list.
+- Added a dedicated selected-NPC editor instead of mixing browser, global defaults,
+  and per-NPC controls in one long form.
+- Replaced cycling broad-action buttons with explicit three-way choices: Global / Auto
+  / Manual.

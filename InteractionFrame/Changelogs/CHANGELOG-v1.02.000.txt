@@ -1,0 +1,8 @@
+InteractionFrame v1.02.000
+
+- Corrected original-Wrath reward-choice detection to use visible QuestInfoItem
+  buttons with type == "choice".
+- Added a compatibility fallback for later QuestInfoRewardsFrameQuestInfoItem-style
+  frame names.
+- Added reward key labels and contextual keyboard selection on recognized 3.3.5a
+  reward choices.

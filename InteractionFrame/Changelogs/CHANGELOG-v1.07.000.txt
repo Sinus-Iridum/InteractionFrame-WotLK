@@ -1,0 +1,9 @@
+InteractionFrame v1.07.000
+
+- Added a single explicit automation resolver with predictable precedence across
+  specific entries, NEW-option policy, NPC behavior, global defaults, and safety
+  fallback.
+- Added Dry Run mode to preview automation decisions without clicking NPC/quest
+  buttons.
+- Added structured runtime decision history with outcome, source, action, target, NPC,
+  and timestamp.

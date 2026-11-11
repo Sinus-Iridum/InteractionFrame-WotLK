@@ -1,0 +1,8 @@
+InteractionFrame v1.12.001
+
+- Fixed the private NPC-entry tooltip disappearing during normal background option
+  refreshes while the cursor was still hovering the row.
+- Fixed oversized NPC Rules layouts spreading row text and controls to opposite
+  extremes on very wide windows.
+- Added optional alternating row backgrounds to Priority & Exceptions for easier
+  visual tracking; enabled by default.

@@ -1,0 +1,5 @@
+InteractionFrame v1.01.000
+
+- Added independently written 3.3.5a interaction engine.
+- Added configurable contextual bindings for option/reward slots 1-9.
+- Added explicit Advance binding for quest Accept/Complete/Complete Quest buttons.

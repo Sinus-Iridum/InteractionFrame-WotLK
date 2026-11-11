@@ -1,0 +1,7 @@
+InteractionFrame v1.03.001
+
+- Fixed the configuration window appearing automatically at login when initialization
+  failed partway through.
+- Removed build-time dependency between the NPC Rules page and Automation.lua helper
+  methods.
+- The options frame is now hidden immediately when created.

@@ -1,0 +1,135 @@
+InteractionFrame for WoW 3.3.5a
+Maintainer: Sinus_Iridum
+GitHub profile: https://github.com/Sinus-Iridum
+Project page: https://github.com/Sinus-Iridum/InteractionFrame-WotLK
+
+v1.14.001
+- Added the full release history and the missing per-version changelogs.
+- Updated the release version and maintainer links.
+
+v1.14.000
+- Builds configuration pages only when opened and replaces the permanent interaction
+  scan with checks while an interaction is active.
+
+v1.13.000
+- Changed the default NEW-option policy for newly saved NPCs/new profiles to Follow
+  NPC.
+- Added an Effective Behavior card with resolved Accept, Turn In, Gossip/services,
+  NEW-option behavior, and a headline describing the first configured automatic
+  priority choice or the reason automation is currently gated.
+- Added a private contextual Why? explanation for the selected NPC.
+
+v1.12.001
+- Fixed the private NPC-entry tooltip disappearing during normal background option
+  refreshes while the cursor was still hovering the row.
+- Fixed oversized NPC Rules layouts spreading row text and controls to opposite
+  extremes on very wide windows.
+- Added optional alternating row backgrounds to Priority & Exceptions for easier
+  visual tracking; enabled by default.
+
+v1.12.000
+- Removed the old 15-character hard truncation from NPC priority entries; text now
+  uses whatever width is available.
+- Added an InteractionFrame-owned private tooltip for NPC priority entries.
+- Made the main InteractionFrame configuration window resizable with a Blizzard-style
+  bottom-right resize grip.
+
+v1.11.000
+- Added Automation Modifier modes: No Modifier, Hold to Suppress, and Hold to
+  Activate, with Shift/Ctrl/Alt selection.
+- Added a global ordered interaction priority for completed quests, available quests,
+  and recognized safe NPC services.
+- Added user-managed Never Automate NPC safety exclusions.
+
+v1.10.000
+- Rebuilt Overview into a live status dashboard showing active profile, contextual
+  keys, automation/Dry Run/pause state, current interaction, current NPC, and visual
+  mode.
+- Added Overview quick actions for Pause/Resume Automation, Dry Run, Current NPC
+  Rules, and Profiles & Transfer.
+- Added Visual compatibility mode under General.
+
+v1.09.001
+- Fixed Profiles & Transfer triggering UIPanelTemplates.lua:276 on WoW 3.3.5a.
+- Named both UIPanelScrollFrameTemplate instances used by the profile list and
+  transfer box.
+- No profile data format, automation, NPC Rules, or UI workflow changes.
+
+v1.09.000
+- Replaced the Profiles & Transfer placeholder with a working profile manager.
+- Added named profiles with New, Duplicate, Rename, Switch, Reset, and Delete actions.
+- Added plain-text profile export with deterministic data-only records.
+
+v1.08.000
+- Added a conservative gossip-menu enhancement layer while keeping Blizzard Native as
+  the default theme.
+- Added an InteractionFrame utility dock beside recognized standard GossipFrame
+  layouts with NPC Rules, Pause/Resume Auto, and Options buttons.
+- Added runtime automation pause from the utility dock.
+
+v1.07.000
+- Added a single explicit automation resolver with predictable precedence across
+  specific entries, NEW-option policy, NPC behavior, global defaults, and safety
+  fallback.
+- Added Dry Run mode to preview automation decisions without clicking NPC/quest
+  buttons.
+- Added structured runtime decision history with outcome, source, action, target, NPC,
+  and timestamp.
+
+v1.06.001
+- Removed page-based navigation from NPC Rules -> Priority & Exceptions.
+- Replaced Prev/Next with a single continuous Blizzard-style scrollable ordered list.
+- Added mouse-wheel scrolling and kept all remembered interactions in one visible
+  priority sequence.
+
+v1.06.000
+- Added a dedicated NPC browser with Current NPC, Saved/Recent modes, search, and a
+  single compact list.
+- Added a dedicated selected-NPC editor instead of mixing browser, global defaults,
+  and per-NPC controls in one long form.
+- Replaced cycling broad-action buttons with explicit three-way choices: Global / Auto
+  / Manual.
+
+v1.05.000
+- Replaced user-facing Inherit/On/Off jargon with plain-language controls: Use Global
+  / Automate / Don't Automate.
+- Added side-by-side Saved NPCs and Recently Seen lists with shared search.
+- Added clearer selected-NPC status and current-NPC quick selection.
+
+v1.04.000
+- Added NPC Rules 2.0 saved NPC database with current/recent NPC promotion.
+- Added optional auto-save for newly encountered NPCs; Off by default.
+- Added per-NPC master enable/disable without deleting saved data.
+
+v1.03.001
+- Fixed the configuration window appearing automatically at login when initialization
+  failed partway through.
+- Removed build-time dependency between the NPC Rules page and Automation.lua helper
+  methods.
+- The options frame is now hidden immediately when created.
+
+v1.03.000
+- Added an optional automation engine; disabled by default.
+- Added independent global Auto Accept, Auto Turn In, and single-option gossip
+  automation settings.
+- Added safe fast quest flow for available/completed quests using original 3.3.5a
+  APIs.
+
+v1.02.000
+- Corrected original-Wrath reward-choice detection to use visible QuestInfoItem
+  buttons with type == "choice".
+- Added a compatibility fallback for later QuestInfoRewardsFrameQuestInfoItem-style
+  frame names.
+- Added reward key labels and contextual keyboard selection on recognized 3.3.5a
+  reward choices.
+
+v1.01.000
+- Added independently written 3.3.5a interaction engine.
+- Added configurable contextual bindings for option/reward slots 1-9.
+- Added explicit Advance binding for quest Accept/Complete/Complete Quest buttons.
+
+v1.00.000
+- Added saved settings and internal master enable/disable.
+- Added standalone Blizzard-native configuration GUI.
+- Added slash commands, debug toggle, status reporting, and reset confirmation.
+

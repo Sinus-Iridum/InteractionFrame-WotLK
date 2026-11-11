@@ -1,0 +1,6 @@
+InteractionFrame v1.06.001
+
+- Removed page-based navigation from NPC Rules -> Priority & Exceptions.
+- Replaced Prev/Next with a single continuous Blizzard-style scrollable ordered list.
+- Added mouse-wheel scrolling and kept all remembered interactions in one visible
+  priority sequence.

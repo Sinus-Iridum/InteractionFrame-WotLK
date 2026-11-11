@@ -1,0 +1,8 @@
+InteractionFrame v1.10.000
+
+- Rebuilt Overview into a live status dashboard showing active profile, contextual
+  keys, automation/Dry Run/pause state, current interaction, current NPC, and visual
+  mode.
+- Added Overview quick actions for Pause/Resume Automation, Dry Run, Current NPC
+  Rules, and Profiles & Transfer.
+- Added Visual compatibility mode under General.

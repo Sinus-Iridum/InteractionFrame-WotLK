@@ -1,0 +1,7 @@
+InteractionFrame v1.08.000
+
+- Added a conservative gossip-menu enhancement layer while keeping Blizzard Native as
+  the default theme.
+- Added an InteractionFrame utility dock beside recognized standard GossipFrame
+  layouts with NPC Rules, Pause/Resume Auto, and Options buttons.
+- Added runtime automation pause from the utility dock.

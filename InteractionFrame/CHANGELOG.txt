@@ -1,0 +1,246 @@
+InteractionFrame 1.14.000 - performance architecture and lazy runtime
+- Removed eager configuration construction at login. /if now creates the options shell only on demand, and each of the 10 pages is built only when first visited.
+- Hidden RefreshOptions calls now return immediately and defer one refresh until the configuration is shown, so normal NPC/quest activity no longer updates hundreds of invisible widgets.
+- Removed the permanent 0.12-second full interaction scanner. Standard gossip/quest handling is event-driven, with three short compatibility refresh pulses after an interaction opens; the pulse OnUpdate detaches afterward.
+- Reused interaction context target/scratch tables instead of allocating fresh target/seen/context tables on every refresh.
+- Reused live gossip/quest entry tables and removed per-entry selection closures; global-priority resolution no longer allocates a candidates table for every priority category.
+- Contextual binding owner/buttons and selection-feedback UI are lazy. Binding buttons are created only for actions that actually become relevant.
+- Added a lightweight focus watcher only while an interaction window is active so contextual bindings still release when an edit box gains focus; the watcher detaches when the interaction closes.
+- Gossip theme overlay and utility dock are no longer created at login. Native-theme users create no theme overlay at all; the dock is created only when a recognized gossip menu actually needs it.
+- Vendor reward item-data retries attach an OnUpdate only while retrying and remove it immediately when data resolves, retry budget expires, or the interaction closes.
+- NPC Rules move flashing now uses one temporary shared driver instead of one permanent OnUpdate per priority row.
+- Recent-NPC storage now reuses its existing record/entry tables when the same NPC is seen again instead of rebuilding a full copy every interaction.
+- Duplicate automation-history messages inside the existing 0.30s suppression window no longer allocate a new record first.
+- Learned repeatable-quest requirement history is capped at 120 records and old databases/profile copies are pruned during schema-14 migration.
+- Expensive NPC Rules, Quest Rules, and Profiles refresh work now runs only while that page is active.
+- Added /if perf (also /if performance or /if memory) to print addon memory, lazy-options/page state, temporary runtime watchers, recent-NPC count, and learned-requirement count.
+- Existing saved NPC rules, priorities, profiles, Follow NPC behavior, Quest Rules, rewards, contextual keys, and NPC Rules 3.0 behavior are preserved.
+
+InteractionFrame 1.13.000 - NPC Rules 3.0 behavior editor
+- Redesigned NPC Rules around effective behavior: the page now explains what InteractionFrame will actually do instead of exposing only raw inheritance controls.
+- Changed the default NEW-option policy for newly saved NPCs/new profiles to Follow NPC. Existing per-NPC saved NEW policies are preserved. Existing profile-level defaults migrate from the old Manual default to Follow NPC.
+- Added an Effective Behavior card with resolved Accept, Turn In, Gossip/services, NEW-option behavior, and a headline describing the first configured automatic priority choice or the reason automation is currently gated.
+- Added a private contextual Why? explanation for the selected NPC. It uses InteractionFrame's private tooltip and never GameTooltip.
+- Priority rows now show resolved results such as Follow NPC -> Auto, NEW -> Manual, Quest Rule -> Auto, Skip, or blocked states, with clearer state colors.
+- Renamed the interaction section to Priority & Interactions and kept the continuous scrolling ordered list.
+- Review NEW now jumps to the first NEW interaction for inspection instead of silently clearing NEW markers.
+- Added Accept NEW to clear NEW markers after review while preserving effective behavior; Ignore-policy entries become explicit Skip when needed so clearing NEW cannot unexpectedly enable them.
+- Reordered NEW-policy controls to Follow NPC / Manual / Ignore and clarified the help text.
+- Kept resize support, private row tooltips, alternating row backgrounds, move flash, saved priorities, and all existing NPC rule data.
+
+InteractionFrame 1.12.001 - NPC Rules visual hotfix
+- Fixed the private NPC-entry tooltip disappearing during normal background option refreshes while the cursor was still hovering the row.
+- Private NPC-entry tooltip now uses clearer colored fields while remaining fully independent from GameTooltip.
+- Fixed oversized NPC Rules layouts spreading row text and controls to opposite extremes on very wide windows. The editor now grows only to a comfortable maximum width.
+- Added optional alternating row backgrounds to Priority & Exceptions for easier visual tracking; enabled by default.
+- Added optional one-shot highlight flash after moving an entry Up or Down; enabled by default.
+- Added NPC Rules toggles for Alternating row backgrounds and Flash row after move.
+
+InteractionFrame 1.12.000 - resizable configuration and private NPC Rules tooltips
+- Made the main InteractionFrame configuration window resizable with a Blizzard-style bottom-right resize grip.
+- Saved the chosen window width/height across reloads; the default remains 790x535 and the minimum width preserves the existing page layouts.
+- Made the options content/page width follow the resized window.
+- Made NPC Rules use extra horizontal space by keeping the NPC browser compact while expanding the editor, priority list, and rows.
+- Removed the old 15-character hard truncation from NPC priority entries; text now uses whatever width is available.
+- Added an InteractionFrame-owned private tooltip for NPC priority entries. Hovering the entry text shows the full interaction name, type, behavior, priority, and NEW status without using or modifying GameTooltip.
+- Kept the existing continuous NPC priority scrollbar and workflow intact.
+
+InteractionFrame 1.11.000 - interaction engine 2.0 and reference-gap pass
+- Added Automation Modifier modes: No Modifier, Hold to Suppress, and Hold to Activate, with Shift/Ctrl/Alt selection.
+- Migrates legacy v1.10 suppression settings, including Ctrl/Alt, into the new modifier system for active and inactive profiles.
+- Added a global ordered interaction priority for completed quests, available quests, and recognized safe NPC services. Saved per-NPC priority remains stronger.
+- Ambiguous multi-option service categories remain manual instead of falling through to a lower-priority automatic action.
+- Added user-managed Never Automate NPC safety exclusions. No blacklist IDs are copied from reference addons.
+- Added Quest Rules with Saved/Recent browsing, search, per-quest Accept and Turn In behavior, and a hard Never Automate switch.
+- Added learned quest item/money requirements from quest progress screens and blocks automation when known requirements are not currently satisfied.
+- Added a separate option controlling global auto-accept of trivial/low-level quests. Explicit saved Quest/NPC choices can deliberately opt an individual trivial quest in.
+- Added primary + secondary contextual bindings for all 20 option slots and Advance.
+- Added configurable contextual-key debounce to prevent rapid frame transitions from double-triggering.
+- Added optional QuestFrame mouse-wheel convenience.
+- Added manual-only custom interaction-button adapters for named private-server/addon UI buttons, including hover registration. Automation never clicks these adapters.
+- Added selective profile-section copy between named profiles, including Quest Rules.
+- Added Quest Rules to profile save/switch/export/import and scoped recovery.
+- Confirmed reward vendor comparison remains stack-aware: vendor sell price x reward quantity.
+- Kept multiple-choice rewards manual.
+- Kept the v1.06.001 NPC Rules workspace and continuous priority list byte-for-byte unchanged.
+- Generic StaticPopup confirmation automation/blacklisting and automatic dual-spec profile switching remain intentionally out of scope.
+
+InteractionFrame 1.10.000 - dashboard, compatibility mode, and scoped recovery
+- Rebuilt Overview into a live status dashboard showing active profile, contextual keys, automation/Dry Run/pause state, current interaction, current NPC, and visual mode.
+- Added Overview quick actions for Pause/Resume Automation, Dry Run, Current NPC Rules, and Profiles & Transfer.
+- Added Visual compatibility mode under General. It hides InteractionFrame-owned key labels, selection flashes, reward sparkle/value labels, gossip theme overlays, and the utility dock while leaving manual contextual keys and automation functional.
+- Added /if compatibility (or /if compat) status plus /if compat on and /if compat off.
+- Added scoped recovery resets for General, Keys & Labels, Automation & Safety, NPC Rules, Reward Assistance, Appearance & Gossip, and Diagnostics.
+- Scoped resets affect only the active profile area selected and do not delete named profiles.
+- Kept the stable NPC Rules workspace and continuous priority list unchanged.
+
+InteractionFrame 1.09.001 - Profiles scroll-frame hotfix
+- Fixed Profiles & Transfer triggering UIPanelTemplates.lua:276 on WoW 3.3.5a.
+- Named both UIPanelScrollFrameTemplate instances used by the profile list and transfer box.
+- No profile data format, automation, NPC Rules, or UI workflow changes.
+
+InteractionFrame 1.09.000 - named profiles and validated transfer
+
+- Replaced the Profiles & Transfer placeholder with a working profile manager.
+- Added named profiles with New, Duplicate, Rename, Switch, Reset, and Delete actions.
+- Migrates existing settings into the initial Default profile without resetting or switching the user.
+- Profile scope includes contextual bindings, automation, NPC rules/priorities, reward assistance, appearance, gossip enhancements, safety, and diagnostics.
+- Kept the master addon Enable/Disable state global so profile switching cannot unexpectedly disable InteractionFrame.
+- Added plain-text profile export with deterministic data-only records.
+- Added validated import that accepts only the known InteractionFrame profile format and known settings sections.
+- Import is never executed as Lua, never overwrites an existing profile, and never activates automatically.
+- Added numbered conflict names for repeated imports.
+- Added /if profiles, /if profile, and /if transfer shortcuts.
+- Kept NPC Rules workspace, continuous priority list, automation resolver, reward assistance, and gossip enhancement code intact.
+
+InteractionFrame v1.08.000
+--------------------------
+- Added a conservative gossip-menu enhancement layer while keeping Blizzard Native as the default theme.
+- Added an InteractionFrame utility dock beside recognized standard GossipFrame layouts with NPC Rules, Pause/Resume Auto, and Options buttons.
+- Utility dock can be positioned on the left or right side of the gossip frame.
+- Added runtime automation pause from the utility dock. It changes no saved automation/NPC settings and resets on UI reload.
+- Added optional Accent Border, Dark Accent, and High Contrast gossip overlay themes. Themes change only InteractionFrame-owned overlays/dock treatment; Blizzard quest/gossip text, icons, status colors, and button textures remain untouched.
+- Added configurable theme accent color, with purple as the initial accent default.
+- Added special-menu protection: enhancements appear only when the normal Wrath GossipFrame greeting panel and standard GossipTitleButton entries are recognized. Unknown/unusual layouts fall back to native Blizzard behavior.
+- Kept v1.06.001 NPC Rules workspace and v1.07.000 automation resolver behavior intact.
+
+InteractionFrame 1.07.000 - automation resolver and explainable decisions
+
+- Kept the v1.06.001 NPC Rules workspace/layout unchanged.
+- Added a single explicit automation resolver with predictable precedence across specific entries, NEW-option policy, NPC behavior, global defaults, and safety fallback.
+- Added Dry Run mode to preview automation decisions without clicking NPC/quest buttons.
+- Added structured runtime decision history with outcome, source, action, target, NPC, and timestamp.
+- Added /if why and /if history diagnostics.
+- Added optional on-screen feedback for successful automation actions and Dry Run previews.
+- Improved unsaved/global gossip fallback to recognize only a conservative set of safe service types; unknown service types remain manual unless explicitly configured in a saved NPC rule.
+- Improved manual/safety decision messages for incomplete quests, ambiguous gossip, unknown services, disabled settings, and multiple reward choices.
+- Kept multiple-choice rewards manual and preserved reward assistance, contextual keybindings, colors, and GUI initialization safeguards.
+
+InteractionFrame 1.06.001 - continuous NPC priority list hotfix
+
+- Removed page-based navigation from NPC Rules -> Priority & Exceptions.
+- Replaced Prev/Next with a single continuous Blizzard-style scrollable ordered list.
+- Added mouse-wheel scrolling and kept all remembered interactions in one visible priority sequence.
+- Up/Down now operate directly on the complete list with no page transitions.
+- Reset the scroll position when switching NPCs so highest priorities appear first.
+- Kept Review NEW and Reset Choices as persistent actions below the list.
+- Preserved v1.06 saved NPC rules and all non-NPC-Rules behavior.
+
+InteractionFrame 1.06.000 - NPC Rules workspace rebuild
+
+- Discarded the previous numbered/stacked NPC Rules layout and rebuilt the tab as a master-detail workspace.
+- Added a dedicated NPC browser with Current NPC, Saved/Recent modes, search, and a single compact list.
+- Added a dedicated selected-NPC editor instead of mixing browser, global defaults, and per-NPC controls in one long form.
+- Replaced cycling broad-action buttons with explicit three-way choices: Global / Auto / Manual.
+- Reworded specific-entry states to Default / Auto / Skip.
+- Reworded new-option behavior to Manual / Follow NPC / Ignore.
+- Added a compact priority/exception list with five visible entries, paging, NEW review, reset, and persistent Up/Down ordering.
+- Kept current saved-rule data and automation semantics intact; this release changes the NPC Rules UI, not the underlying rule format.
+- Preserved GUI reliability safeguards and all non-NPC-Rules pages.
+
+InteractionFrame 1.05.000 - NPC Rules interface redesign
+
+- Redesigned the NPC Rules page from the ground up while preserving v1.04 saved NPC data and automation semantics.
+- Replaced user-facing Inherit/On/Off jargon with plain-language controls: Use Global / Automate / Don't Automate.
+- Specific remembered interactions now display Use NPC / Automate / Skip.
+- Renamed new-option choices to Keep Manual / Use NPC Settings / Ignore.
+- Reorganized NPC Rules into a five-step workflow: choose NPC, configure selected NPC, general behavior, specific priorities, and new-option defaults.
+- Added side-by-side Saved NPCs and Recently Seen lists with shared search.
+- Added clearer selected-NPC status and current-NPC quick selection.
+- Added paired Save/Refresh and Forget controls.
+- Added clearer bulk actions: Reset to Global and Don't Automate Any.
+- Priority rows are now numbered and use eight rows per page for improved readability.
+- Added clearer NEW-entry review/reset controls and friendlier diagnostics wording.
+- Preserved GUI reliability safeguards from v1.03.001: hidden-at-creation frame, navigation-first construction, and per-page protected initialization.
+- No quest database/tracker features were added; native Blizzard gossip/quest visuals remain untouched.
+
+InteractionFrame 1.04.000 - NPC Rules 2.0 and animated reward assistance
+
+- Added NPC Rules 2.0 saved NPC database with current/recent NPC promotion.
+- Added optional auto-save for newly encountered NPCs; Off by default.
+- Added per-NPC master enable/disable without deleting saved data.
+- Added discovered interaction entries for available quests, active/completed quests, and gossip/service options.
+- Added per-entry Inherit/On/Off state and persistent Up/Down priority ordering.
+- Added NEW detection when an existing saved NPC gains an interaction entry later.
+- Added Manual only / Inherit / Ignore policies for newly discovered entries.
+- Added searchable Saved NPC and Recent NPC lists.
+- Added explicit entry priority handling for multi-option gossip/service NPCs.
+- Kept incomplete active quests protected from automatic selection.
+- Reworked the VendorBait-inspired recommendation as an independent animated additive sparkle effect around the best vendor-value reward icon.
+- Added animation On/Off with static glow fallback.
+- Added Slow/Normal/Fast animation speed and Subtle/Normal/Strong intensity.
+- Added optional vendor-value text on all selectable reward choices.
+- Reward sparkle/glow uses InteractionFrame's configurable highlight color; vendor text uses the label color.
+- Multiple-choice rewards remain manual and Blizzard's native selected-reward border is untouched.
+- Preserved the v1.03.001 GUI reliability safeguards: frame hidden immediately, navigation built first, and page construction isolated with pcall.
+- Preserved existing 20 contextual slots, custom bindings, colors, and native-layout fallback behavior.
+
+InteractionFrame 1.03.001 - GUI initialization hotfix
+
+- Fixed the configuration window appearing automatically at login when initialization failed partway through.
+- The options frame is now hidden immediately when created.
+- Navigation is built before page contents so one bad page cannot blank the entire GUI.
+- Each page is constructed behind a protected call; a page-specific error now leaves the rest of the GUI usable and reports the failing page.
+- Removed build-time dependency between the NPC Rules page and Automation.lua helper methods.
+- Reworked new NPC Rules / Safety controls to use the same proven Blizzard button/text helpers as the previously working GUI.
+- No automation behavior or saved-setting semantics were intentionally changed.
+
+InteractionFrame Changelog
+==========================
+
+v1.03.000 - Automation, safety, NPC rules, and reward-value assistance
+------------------------------------------------------------------------
+- Added an optional automation engine; disabled by default.
+- Added independent global Auto Accept, Auto Turn In, and single-option gossip automation settings.
+- Added safe fast quest flow for available/completed quests using original 3.3.5a APIs.
+- Kept multiple selectable quest rewards manual under all automation settings.
+- Never declines or forces incomplete quest progress.
+- Added configurable hold-to-suppress automation modifier (Shift/Ctrl/Alt/None), default Shift.
+- Added per-NPC Inherit/On/Off overrides for the three automation actions.
+- Added saved recent-NPC history and current/recent NPC rule editing.
+- Added stable NPC-ID keys from the legacy Wrath GUID layout with NPC-name fallback.
+- Added convenience Set All Off, Reset All to Inherit, and Forget Saved Rule controls.
+- Added conservative simple-gossip automation: only one ordinary gossip option and no quest entries.
+- Added optional highest-vendor-value reward recommendation, independently implemented after reviewing VendorBait as a behavioral reference.
+- Vendor-value recommendation is disabled by default and never auto-selects a reward.
+- Added brief item-cache retries for vendor-price recommendations instead of guessing missing values.
+- Added automation status/decision diagnostics plus /if automation and /if npc.
+- Existing v1.02 keybindings, reward handling, colors, native visuals, and special-layout fallback remain intact.
+
+v1.02.000 - Extended interaction slots, Wrath reward handling, and colors
+-------------------------------------------------------------------------
+- Expanded contextual interaction slots from 9 to 20.
+- Kept slots 1-9 on their existing numeric defaults; slots 10-20 are unbound by default.
+- Corrected original-Wrath reward-choice detection to use visible QuestInfoItem buttons with type == "choice".
+- Added a compatibility fallback for later QuestInfoRewardsFrameQuestInfoItem-style frame names.
+- Added reward key labels and contextual keyboard selection on recognized 3.3.5a reward choices.
+- Kept reward selection and Complete Quest as separate actions.
+- Added configurable key-label color.
+- Added configurable InteractionFrame selection/highlight feedback color.
+- Added Blizzard color-picker controls, live preview, and individual color resets.
+- Limited override bindings to actions that have a real target in the current interaction, reducing unnecessary key interception.
+- Improved /if context reward diagnostics.
+- Preserved native Blizzard quest/gossip visuals and special-menu fallback behavior.
+- No automatic quest/gossip behavior added yet.
+
+v1.01.000 - Contextual keybindings and interaction handling
+------------------------------------------------------------
+- Added independently written 3.3.5a interaction engine.
+- Added configurable contextual bindings for option/reward slots 1-9.
+- Added explicit Advance binding for quest Accept/Complete/Complete Quest buttons.
+- Added custom key capture with Ctrl/Shift/Alt support and conflict detection.
+- Added context-only override bindings so normal gameplay bindings are not permanently replaced.
+- Added edit-box focus protection and binding release while typing.
+- Added optional key labels without rewriting Blizzard gossip/quest text.
+- Added optional selection feedback.
+- Added interaction context and last-action diagnostics.
+- Preserved native Blizzard visuals and conservative fallback behavior.
+- No automatic quest/gossip behavior added yet.
+
+v1.00.000 - Initial framework
+-----------------------------
+- Created InteractionFrame addon skeleton for Interface 30300.
+- Added saved settings and internal master enable/disable.
+- Added standalone Blizzard-native configuration GUI.
+- Added slash commands, debug toggle, status reporting, and reset confirmation.
+- Added planned sections for keybindings, automation, NPC rules, gossip menu, safety, profiles, and diagnostics.
